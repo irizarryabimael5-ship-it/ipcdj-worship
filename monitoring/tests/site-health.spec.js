@@ -715,8 +715,8 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(friday).toBeVisible();
   await expect(friday).toContainText('Viernes, 11 de diciembre');
   expect(await friday.locator('.weekly-song-title').allTextContents()).toEqual(["Santo Por Siempre","Rodeado","Yahweh Se Manifestará","Yo Te Busco"]);
-  expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual([]);
-  expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual([]);
+  expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["ECCOS","Grupo Hope & TBA Worship ft. Misael J y Carolina Ponciano","Oasis Ministry","Marcos Witt"]);
+  expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Si Mayor","BPM · 72/144","Tono · Re Menor","BPM · 74/148","Tono · Mi Menor","BPM · 69/138","Tono · Re Mayor","BPM · 87/174"]);
   await expect(friday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
   await expect(friday.locator('.weekly-song')).toHaveCount(4);
   await expect(friday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
@@ -729,8 +729,8 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(sunday).toBeVisible();
   await expect(sunday).toContainText('Domingo, 13 de diciembre');
   expect(await sunday.locator('.weekly-song-title').allTextContents()).toEqual(["Libre","Soy Sano","Amamos Tu Presencia","Algo Está Cayendo Aquí"]);
-  expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual([]);
-  expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual([]);
+  expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos","Ericson Alexander Molano","Miel San Marcos","José Luis Reyes"]);
+  expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Do Mayor","BPM · 78/156","Tono · Re Mayor","BPM · 53/105","Tono · Mi Mayor","BPM · 70/140","Tono · Sol Mayor","BPM · 65/130"]);
   await expect(sunday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
   await expect(sunday.locator('.weekly-song')).toHaveCount(4);
   await expect(sunday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
