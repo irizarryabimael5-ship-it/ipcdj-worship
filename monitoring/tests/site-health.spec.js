@@ -451,8 +451,7 @@ test('special-event lifecycle is clock-deterministic and retains an archived sou
     await expect(weeklyDashboard).not.toHaveClass(/weekly-event-active/);
     expect(await page.evaluate(()=>window.IPCDJ_NAV.getVisibleTabs()))
       .toEqual(['inicio','worship-semanal','solicitudes']);
-    await expect(page.locator('[data-weekly-archive-cycle="2026-10-11"]')).toHaveCount(1);
-    await expect(page.locator('[data-weekly-archive-cycle="2026-10-04"]')).toHaveCount(1);
+    await expect(page.locator('#panel-worship-semanal [data-weekly-archive-cycle]')).toHaveCount(0);
 
     // Expiration never destroys the reusable, source-authored event snapshot.
     const response=await request.get('/?event-archive-watchdog='+Date.now(),{
@@ -708,85 +707,37 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   const friday=weeklyPanel.locator('#weekly-panel-viernes');
   const sunday=weeklyPanel.locator('#weekly-panel-domingo');
   const dashboard=weeklyPanel.locator('[data-weekly-dashboard]');
-  await expect(dashboard).toHaveAttribute('data-weekly-state','active');
-  await expect(dashboard).toHaveAttribute('data-weekly-cycle','2026-12-13');
-  await expect(dashboard).toHaveAttribute('data-weekly-rollover-at','2026-12-13T15:00:00-05:00');
-  await expect(dashboard.locator('[data-weekly-status]')).toContainText('Viernes + Domingo actualizados');
+  await expect(dashboard).toHaveAttribute('data-weekly-state','rolled');
+  await expect(dashboard).toHaveAttribute('data-weekly-cycle','');
+  await expect(dashboard).toHaveAttribute('data-weekly-rollover-at','');
+  await expect(dashboard.locator('[data-weekly-status]')).toContainText('Nuevo set pendiente');
   await expect(friday).toBeVisible();
-  await expect(friday).toContainText('Viernes, 11 de diciembre');
-  expect(await friday.locator('.weekly-song-title').allTextContents()).toEqual(["Santo Por Siempre","Rodeado","Yahweh Se Manifestará","Yo Te Busco"]);
-  expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["ECCOS","Grupo Hope & TBA Worship ft. Misael J y Carolina Ponciano","Oasis Ministry","Marcos Witt"]);
-  expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Si Mayor","BPM · 72/144","Tono · Re Menor","BPM · 74/148","Tono · Mi Menor","BPM · 69/138","Tono · Re Mayor","BPM · 87/174"]);
-  await expect(friday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
-  await expect(friday.locator('.weekly-song')).toHaveCount(4);
-  await expect(friday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
-  await expect(friday.locator('.weekly-resource-pending')).toHaveCount(0);
-  await expect(friday.locator('a.weekly-resource[href="https://u.pone.rs/mursfkrc.pdf"]')).toHaveCount(1);
-  await expect(friday.locator('a.weekly-resource')).toContainText('Abrir recurso del viernes 11 de diciembre');
-  await expect(friday.locator('a[href="https://youtube.com/playlist?list=PLXqqjNOyFIbg&si=WiyDY8TilCj6Ara1"]')).toHaveCount(1);
-  await expect(friday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLXqqjNOyFIbg"]')).toHaveCount(1);
+  await expect(friday).toContainText('Set pendiente');
+  await expect(friday.locator('.weekly-song, .weekly-resource, .weekly-youtube-card')).toHaveCount(0);
   await weeklyPanel.locator('#weekly-tab-domingo').click();
   await expect(sunday).toBeVisible();
-  await expect(sunday).toContainText('Domingo, 13 de diciembre');
-  expect(await sunday.locator('.weekly-song-title').allTextContents()).toEqual(["Libre","Soy Sano","Amamos Tu Presencia","Algo Está Cayendo Aquí"]);
-  expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos","Ericson Alexander Molano","Miel San Marcos","José Luis Reyes"]);
-  expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Do Mayor","BPM · 78/156","Tono · Re Mayor","BPM · 53/105","Tono · Mi Mayor","BPM · 70/140","Tono · Sol Mayor","BPM · 65/130"]);
-  await expect(sunday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
-  await expect(sunday.locator('.weekly-song')).toHaveCount(4);
-  await expect(sunday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
-  await expect(sunday.locator('.weekly-resource-pending')).toHaveCount(0);
-  await expect(sunday.locator('a.weekly-resource[href="https://u.pone.rs/dhcckyxf.pdf"]')).toHaveCount(1);
-  await expect(sunday.locator('a.weekly-resource')).toContainText('Abrir recurso del domingo 13 de diciembre');
-  await expect(sunday.locator('a[href="https://youtube.com/playlist?list=PLZPyN3qZEvrQ&si=skBp5qukpkCDKOOj"]')).toHaveCount(1);
-  await expect(sunday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLZPyN3qZEvrQ"]')).toHaveCount(1);
+  await expect(sunday).toContainText('Set pendiente');
+  await expect(sunday.locator('.weekly-song, .weekly-resource, .weekly-youtube-card')).toHaveCount(0);
   await weeklyPanel.locator('#weekly-tab-viernes').click();
-  const dec6=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-12-06"]');
-  await expect(dec6.locator('.weekly-song')).toHaveCount(8);
-  await expect(dec6.locator('a[href="https://u.pone.rs/lencever.pdf"]')).toHaveCount(1);
-  await expect(dec6.locator('a[href="https://u.pone.rs/hnnorujr.pdf"]')).toHaveCount(1);
-  const nov29=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-11-29"]');
-  await expect(nov29.locator('.weekly-song')).toHaveCount(8);
-  await expect(nov29.locator('a[href="https://u.pone.rs/apfoqtar.pdf"]')).toHaveCount(1);
-  await expect(nov29.locator('a[href="https://u.pone.rs/rlfjgmub.pdf"]')).toHaveCount(1);
-  const nov22=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-11-22"]');
-  const nov15=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-11-15"]');
-  const nov8=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-11-08"]');
-  const nov1=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-11-01"]');
-  await expect(nov22.locator('.weekly-song')).toHaveCount(8);
-  await expect(nov22.locator('a[href="https://u.pone.rs/pjiodfua.pdf"]')).toHaveCount(1);
-  await expect(nov22.locator('a[href="https://u.pone.rs/pxmrvdfs.pdf"]')).toHaveCount(1);
-  await expect(nov15.locator('.weekly-song')).toHaveCount(9);
-  await expect(nov8.locator('.weekly-song')).toHaveCount(9);
-  await expect(nov1.locator('.weekly-song')).toHaveCount(9);
-  await expect(weeklyPanel.locator('.weekly-history .weekly-youtube-card, .weekly-history iframe[src*="youtube-nocookie.com"], .weekly-history a[href*="youtube.com/playlist"]')).toHaveCount(0);
+  await expect(weeklyPanel.locator('details.weekly-history')).toHaveCount(1);
+  await expect(weeklyPanel.locator('details.weekly-history summary')).toContainText('Sin historial');
+  await expect(weeklyPanel.locator('[data-weekly-archive-cycle], [data-weekly-history-service], .weekly-history-month')).toHaveCount(0);
   const result=await page.evaluate(()=>{
-    const oldCutoff=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-06T15:00:00-05:00'));
-    const before=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-13T14:59:59-05:00'));
-    const pre=window.IPCDJ_WEEKLY_TEST.snapshot();
-    const at=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-13T15:00:00-05:00'));
-    const post=window.IPCDJ_WEEKLY_TEST.snapshot();
-    const again=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-13T15:00:01-05:00'));
-    return {oldCutoff,before,pre,at,post,again,
-      archivedYouTube:document.querySelectorAll('.weekly-history .weekly-youtube-card').length,
-      preservedNov22:document.querySelectorAll('.weekly-history[data-weekly-archive-cycle="2026-11-22"]').length};
+    const before=window.IPCDJ_WEEKLY_TEST.snapshot();
+    const rolled=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-13T15:00:00-05:00'));
+    return {before,rolled,after:window.IPCDJ_WEEKLY_TEST.snapshot()};
   });
-  expect(result.oldCutoff).toBe(false);
-  expect(result.before).toBe(false);
-  expect(result.pre.state).toBe('active');
-  expect(result.pre.fridayCurrent).toEqual(["Santo Por Siempre","Rodeado","Yahweh Se Manifestará","Yo Te Busco"]);
-  expect(result.pre.sundayCurrent).toEqual(["Libre","Soy Sano","Amamos Tu Presencia","Algo Está Cayendo Aquí"]);
-  expect(result.at).toBe(true);
-  expect(result.post.state).toBe('rolled');
-  expect(result.post.historyCycle).toBe('2026-12-13');
-  expect(result.again).toBe(false);
-  expect(result.archivedYouTube).toBe(0);
-  expect(result.preservedNov22).toBe(1);
+  expect(result.before.fridayCurrent).toEqual([]);
+  expect(result.before.sundayCurrent).toEqual([]);
+  expect(result.before.history).toEqual([]);
+  expect(result.rolled).toBe(false);
+  expect(result.after).toEqual(result.before);
   await expect(weeklyPanel).not.toHaveClass(/site-tab-panel-enter/);
   expect(await launch.getAttribute('class')).toBe(launchClassBeforeSwitch);
   const weeklySource=await weeklyPanel.evaluate(n=>n.outerHTML);
   expect(weeklySource).toContain('data-weekly-state="rolled"');
-  expect(weeklySource).toContain('data-weekly-archive-cycle="2026-11-22"');
-  expect(weeklySource).toContain('data-weekly-special-archive-grid="campana-gu-2026"');
+  expect(weeklySource).not.toContain('data-weekly-archive-cycle=');
+  expect(weeklySource).not.toContain('data-weekly-special-archive-grid=');
 
   await weeklyTab.focus();
   await page.keyboard.press('Home');
@@ -3021,103 +2972,63 @@ test('every curated song uses only the owner-approved original Web Audio engine'
   expect(html).not.toContain('catalog-preview-attribution');
 });
 
-test('past months consolidate into one accessible month with distinct week and campaign archives',async({page})=>{
+test('blank staging weekly baseline supports synthetic rollover and monthly archive grouping',async({page})=>{
   await openHealthyPage(page);
   await page.locator('#tab-worship-semanal').click();
-  // The current week may be a historical source until the first browser rollover.
-  // Use the same public calendar API as the application's normal clock.
-  await page.evaluate(()=>window.IPCDJ_CALENDAR.refresh(Date.parse('2026-11-02T12:00:00-05:00')));
-  const month=page.locator('#panel-worship-semanal > .weekly-dashboard > details.weekly-history-month[data-weekly-history-month="2026-10"]');
-  await expect(month).toHaveCount(1);
-  await expect(month.locator(':scope > summary')).toContainText('Octubre 2026');
-  await expect(month.locator(':scope > summary')).toContainText('4 semanas');
-  const weeks=month.locator(':scope > .weekly-history-month-weeks > details.weekly-history');
-  await expect(weeks).toHaveCount(4);
-  expect(await weeks.evaluateAll(nodes=>nodes.map(node=>node.dataset.weeklyArchiveCycle)))
-    .toEqual(['2026-10-25','2026-10-18','2026-10-11','2026-10-04']);
-  await expect(page.locator('#panel-worship-semanal > .weekly-dashboard > details.weekly-history[data-weekly-archive-cycle="2026-11-01"]')).toHaveCount(1);
-  await month.locator(':scope > summary').click();
-  await expect(month).toHaveAttribute('open','');
-  const campaign=weeks.nth(2);
-  await expect(campaign.locator(':scope > summary')).toContainText('Historial · Campaña GU 2026');
-  await expect(campaign.locator('[data-weekly-history-service]')).toHaveCount(3);
-  const campaignFolders=campaign.locator('.weekly-history-service-folder');
-  await expect(campaignFolders).toHaveCount(3);
-  expect(await campaignFolders.evaluateAll(nodes=>nodes.map(n=>n.dataset.weeklyServiceFolder)))
-    .toEqual(['viernes','sabado','domingo']);
-  await weeks.first().locator(':scope > summary').click();
-  const firstWeek=weeks.first();
-  const serviceFolders=firstWeek.locator('.weekly-history-service-folder');
-  await expect(serviceFolders).toHaveCount(2);
-  expect(await serviceFolders.evaluateAll(nodes=>nodes.map(n=>n.dataset.weeklyServiceFolder)))
-    .toEqual(['viernes','domingo']);
-  await expect(serviceFolders.first().locator(':scope > summary')).toBeVisible();
-  await expect(serviceFolders.first().locator('[data-weekly-history-service="viernes"] .weekly-song-title').first()).toBeHidden();
-  await serviceFolders.first().locator(':scope > summary').click();
-  await expect(serviceFolders.first()).toHaveAttribute('open','');
-  await expect(serviceFolders.first().locator('[data-weekly-history-service="viernes"] .weekly-song-title').first()).toBeVisible();
-  await serviceFolders.nth(1).locator(':scope > summary').click();
-  await expect(serviceFolders.nth(1).locator('[data-weekly-history-service="domingo"] .weekly-song-title').first()).toBeVisible();
-  const previousWeek=page.locator('#panel-worship-semanal > .weekly-dashboard > details.weekly-history[data-weekly-archive-cycle="2026-11-08"]');
-  await expect(previousWeek.locator('.weekly-history-service-folder')).toHaveCount(2);
-  await expect(month.locator('a[href$=".pdf"]')).not.toHaveCount(0);
-  await expect(month.locator('.weekly-youtube-card, iframe[src*="youtube-nocookie.com"], a[href*="youtube.com/playlist"]')).toHaveCount(0);
-  // The calendar alone MUST NOT group November if December has no published set.
-  await page.evaluate(()=>window.IPCDJ_CALENDAR.refresh(Date.parse('2026-12-02T12:00:00-05:00')));
-  const november=page.locator('#panel-worship-semanal > .weekly-dashboard > details.weekly-history-month[data-weekly-history-month="2026-11"]');
-  await expect(november).toHaveCount(0);
-  // A newly authored Dec 4 Friday service (Sunday cycle Dec 6) triggers the
-  // handoff, even if its authored service precedes the Sunday date.
-  await page.evaluate(()=>{
-    const dash=document.querySelector('[data-weekly-dashboard]');
-    dash.dataset.weeklyCycle='2026-12-06';
-    dash.dataset.weeklyState='active';
-    dash.dataset.weeklyRolloverAt='2026-12-06T15:00:00-05:00';
-    document.querySelector('#weekly-panel-viernes').innerHTML=
-      '<strong class="weekly-song-title">December QA-only published set</strong>';
-    window.IPCDJ_CALENDAR.refresh(Date.parse('2026-12-02T12:00:00-05:00'));
-  });
-  await expect(november).toHaveCount(1);
-  await expect(november.locator(':scope > .weekly-history-month-weeks > details.weekly-history[data-weekly-archive-cycle="2026-11-01"]')).toHaveCount(1);
-  await expect(month).toHaveAttribute('open','');
-  await expect(weeks).toHaveCount(4);
-});
-
-test('weekly history has one permanent regular title; campaign and real dates stay unique',async({page,request})=>{
-  await openHealthyPage(page);
-  await page.locator('#tab-worship-semanal').click();
+  const dash=page.locator('[data-weekly-dashboard]');
+  await expect(dash.locator('[data-weekly-archive-cycle]')).toHaveCount(0);
   const result=await page.evaluate(()=>{
-    const weekly=document.querySelector('#panel-worship-semanal');
-    return [...weekly.querySelectorAll('details.weekly-history')].map(node=>({
-      cycle:node.dataset.weeklyArchiveCycle,
-      title:node.querySelector(':scope > summary span')?.textContent.trim(),
-      date:node.querySelector(':scope > summary small')?.textContent.trim(),
-      campaign:!!node.querySelector('[data-weekly-special-archive-grid]'),
-      serviceCount:node.querySelectorAll('[data-weekly-history-service]').length,
-      pdfCount:node.querySelectorAll('a[href$=".pdf"]').length
-    }));
+    const dashboard=document.querySelector('[data-weekly-dashboard]');
+    const seed=(cycle)=>{
+      dashboard.dataset.weeklyCycle=cycle;
+      dashboard.dataset.weeklyState='active';
+      dashboard.dataset.weeklyRolloverAt=cycle+'T20:00:00Z';
+      for(const day of ['viernes','domingo']){
+        document.querySelector('#weekly-panel-'+day).innerHTML=
+          '<div class="weekly-song-title">QA-only '+day+' '+cycle+'</div><div class="weekly-youtube-card">QA playlist</div>';
+      }
+    };
+    seed('2026-10-25');
+    const first=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-10-25T20:00:00Z'));
+    seed('2026-11-01');
+    const second=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-11-01T20:00:00Z'));
+    const repeat=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-11-01T20:00:01Z'));
+    return {first,second,repeat};
   });
-  expect(result.length).toBeGreaterThanOrEqual(3);
-  const ordinary=result.filter(x=>!x.campaign),campaign=result.filter(x=>x.campaign);
-  expect(ordinary.length).toBeGreaterThanOrEqual(2);
-  for(const entry of ordinary){
-    expect(entry.title).toBe('Historial · Worship semanal');
-    expect(entry.date).toMatch(/^Semana terminada · \d{1,2} \S+ 2026$/);
-    expect(entry.serviceCount).toBe(2);
-  }
-  expect(new Set(ordinary.map(x=>x.cycle)).size).toBe(ordinary.length);
-  expect(ordinary.find(x=>x.cycle==='2026-10-18')?.date).toBe('Semana terminada · 18 oct 2026');
-  expect(ordinary.find(x=>x.cycle==='2026-10-04')?.date).toBe('Semana terminada · 4 oct 2026');
-  expect(campaign).toHaveLength(1);
-  expect(campaign[0].title).toBe('Historial · Campaña GU 2026');
-  expect(campaign[0].date).toBe('9–11 oct 2026 · 3 servicios');
-  expect(campaign[0].serviceCount).toBe(3);
+  expect(result).toEqual({first:true,second:true,repeat:false});
+  const october=dash.locator('details.weekly-history-month[data-weekly-history-month="2026-10"]');
+  await expect(october).toHaveCount(1);
+  await expect(october.locator(':scope > summary')).toContainText('Octubre 2026');
+  await expect(october.locator('[data-weekly-archive-cycle="2026-10-25"]')).toHaveCount(1);
+  const november=dash.locator(':scope > details.weekly-history[data-weekly-archive-cycle="2026-11-01"]');
+  await expect(november).toHaveCount(1);
+  await expect(november.locator('.weekly-history-service-folder')).toHaveCount(2);
+  await expect(dash.locator('.weekly-history .weekly-youtube-card')).toHaveCount(0);
+  await expect(dash.locator('#weekly-panel-viernes .weekly-song-title')).toHaveCount(0);
+  await expect(dash.locator('#weekly-panel-domingo .weekly-song-title')).toHaveCount(0);
+  await october.locator(':scope > summary').click();
+  const week=october.locator('details.weekly-history');
+  await week.locator(':scope > summary').click();
+  const service=week.locator('.weekly-history-service-folder').first();
+  await service.locator(':scope > summary').click();
+  await expect(service.locator('.weekly-song-title')).toBeVisible();
+  await page.reload();
+  await expect(dash.locator('[data-weekly-archive-cycle]')).toHaveCount(0);
+  await expect(dash.locator('details.weekly-history summary')).toContainText('Sin historial');
+});
+test('staging archive shell retains the permanent title and no real records',async({page,request})=>{
+  await openHealthyPage(page);
+  await page.locator('#tab-worship-semanal').click();
+  const weekly=page.locator('#panel-worship-semanal');
+  await expect(weekly.locator('details.weekly-history')).toHaveCount(1);
+  await expect(weekly.locator('details.weekly-history summary')).toContainText('Historial · Worship semanal');
+  await expect(weekly.locator('details.weekly-history summary')).toContainText('Sin historial');
+  await expect(weekly.locator('[data-weekly-archive-cycle], [data-weekly-history-service], .weekly-history-month')).toHaveCount(0);
   const file=await request.get('/?history-title-contract='+Date.now(),{headers:{'cache-control':'no-cache'}});
   expect(file.ok()).toBe(true);
   const html=await file.text();
   expect(html).toContain('const WEEKLY_REGULAR_HISTORY_TITLE="Historial · Worship semanal"');
   expect(html).toContain('normalizeWeeklyHistoryTitle(previous)');
   expect(html).toContain('normalizeWeeklyHistoryTitle(weeklyHistory)');
-  expect(html).not.toContain('<span>Historial anterior</span>');
+  expect(html).toContain('<template id="template-campana-gu-2026">');
 });
-
