@@ -633,8 +633,8 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(friday).toBeVisible();
   await expect(friday).toContainText('Viernes, 11 de diciembre');
   expect(await friday.locator('.weekly-song-title').allTextContents()).toEqual(["Santo Por Siempre","Rodeado","Yahweh Se Manifestará","Yo Te Busco"]);
-  expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["ECCOS","Grupo Hope & TBA Worship ft. Misael J y Carolina Ponciano","Oasis Ministry","Marcos Witt"]);
-  expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Si Mayor","BPM · 72/144","Tono · Re Menor","BPM · 74/148","Tono · Mi Menor","BPM · 69/138","Tono · Re Mayor","BPM · 87/174"]);
+  expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["ECCOS (Transportada)","Grupo Hope & TBA Worship ft. Misael J y Carolina Ponciano","Oasis Ministry","Marcos Witt"]);
+  expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro · Do Mayor","Verso · Sol Mayor","Pre-Coro y Coro · Do Mayor","BPM · 72/144","Intro · Re Menor","Verso · Fa Mayor","Pre-Coro · Sol Menor","Coro · Re Menor","BPM · 74/148","Intro · Do Mayor","Verso · Mi Menor","Coro y Puente · Do Mayor","BPM · 69/138","Intro y Verso · Re Mayor","Coro · Sol Mayor","BPM · 87/174"]);
   await expect(friday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
   await expect(friday.locator('.weekly-song')).toHaveCount(4);
   await expect(friday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
@@ -647,8 +647,8 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(sunday).toBeVisible();
   await expect(sunday).toContainText('Domingo, 13 de diciembre');
   expect(await sunday.locator('.weekly-song-title').allTextContents()).toEqual(["Libre","Soy Sano","Amamos Tu Presencia","Algo Está Cayendo Aquí"]);
-  expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos","Ericson Alexander Molano","Miel San Marcos","José Luis Reyes"]);
-  expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Tono · Do Mayor","BPM · 78/156","Tono · Re Mayor","BPM · 53/105","Tono · Mi Mayor","BPM · 70/140","Tono · Sol Mayor","BPM · 65/130"]);
+  expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos","Ericson Alexander Molano","Miel San Marcos (Transportada)","José Luis Reyes"]);
+  expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro y Verso · La Menor","Pre-Coro · Fa Mayor","Coro y Puente · La Menor","BPM · 78/156","Intro y Verso · Re Mayor","Pre-Coro · Si Menor","Coro · Re Mayor","BPM · 53/105","Intro · La Mayor","Verso, Coro y Puente · Re Mayor","BPM · 70/140","Intro · Sol Mayor","Verso · La Menor","Coro · Sol Mayor","BPM · 65/130"]);
   await expect(sunday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
   await expect(sunday.locator('.weekly-song')).toHaveCount(4);
   await expect(sunday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
@@ -1189,7 +1189,7 @@ test('Así Será 2020 EP enters after Mi Gozo with full April 2027 preparation a
   await expect(row).toContainText('Elevation Worship & Elevation Español');
   await expect(row).toContainText('2 May');
   const build=await page.locator('meta[name="ipcdj-build"]').getAttribute('content');
-  expect(build).toBe('campana-weekend-v223');
+  expect(build).toBe('campana-weekend-v224');
   const response=await request.get('/?asi-sera-ep-schedule='+Date.now(),{headers:{'cache-control':'no-cache'}});
   expect(response.ok()).toBe(true);
   const html=await response.text();
