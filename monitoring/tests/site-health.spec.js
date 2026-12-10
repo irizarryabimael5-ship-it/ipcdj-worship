@@ -639,7 +639,7 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(friday.locator('.weekly-song')).toHaveCount(4);
   await expect(friday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
   await expect(friday.locator('.weekly-resource-pending')).toHaveCount(0);
-  await expect(friday.locator('a.weekly-resource[href="https://u.pone.rs/qwngqbba.pdf"]')).toHaveCount(1);
+  await expect(friday.locator('a.weekly-resource[href="https://u.pone.rs/mursfkrc.pdf"]')).toHaveCount(1);
   await expect(friday.locator('a.weekly-resource')).toContainText('Abrir recurso del viernes 11 de diciembre');
   await expect(friday.locator('a[href="https://youtube.com/playlist?list=PLXqqjNOyFIbg&si=WiyDY8TilCj6Ara1"]')).toHaveCount(1);
   await expect(friday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLXqqjNOyFIbg"]')).toHaveCount(1);
@@ -653,7 +653,7 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   await expect(sunday.locator('.weekly-song')).toHaveCount(4);
   await expect(sunday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
   await expect(sunday.locator('.weekly-resource-pending')).toHaveCount(0);
-  await expect(sunday.locator('a.weekly-resource[href="https://u.pone.rs/invppsoj.pdf"]')).toHaveCount(1);
+  await expect(sunday.locator('a.weekly-resource[href="https://u.pone.rs/dhcckyxf.pdf"]')).toHaveCount(1);
   await expect(sunday.locator('a.weekly-resource')).toContainText('Abrir recurso del domingo 13 de diciembre');
   await expect(sunday.locator('a[href="https://youtube.com/playlist?list=PLZPyN3qZEvrQ&si=skBp5qukpkCDKOOj"]')).toHaveCount(1);
   await expect(sunday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLZPyN3qZEvrQ"]')).toHaveCount(1);
@@ -1189,7 +1189,7 @@ test('Así Será 2020 EP enters after Mi Gozo with full April 2027 preparation a
   await expect(row).toContainText('Elevation Worship & Elevation Español');
   await expect(row).toContainText('2 May');
   const build=await page.locator('meta[name="ipcdj-build"]').getAttribute('content');
-  expect(build).toBe('campana-weekend-v222');
+  expect(build).toBe('campana-weekend-v223');
   const response=await request.get('/?asi-sera-ep-schedule='+Date.now(),{headers:{'cache-control':'no-cache'}});
   expect(response.ok()).toBe(true);
   const html=await response.text();
