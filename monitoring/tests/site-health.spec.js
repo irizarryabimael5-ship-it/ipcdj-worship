@@ -629,35 +629,35 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
   const persistedState=await dashboard.getAttribute('data-weekly-state');
   if(persistedState==='active'){
     await expect(dashboard).toHaveAttribute('data-weekly-state','active');
-    await expect(dashboard).toHaveAttribute('data-weekly-cycle','2026-12-20');
-    await expect(dashboard).toHaveAttribute('data-weekly-rollover-at','2026-12-20T15:00:00-05:00');
+    await expect(dashboard).toHaveAttribute('data-weekly-cycle','2026-12-27');
+    await expect(dashboard).toHaveAttribute('data-weekly-rollover-at','2026-12-27T15:00:00-05:00');
     await expect(dashboard.locator('[data-weekly-status]')).toContainText('Viernes + Domingo actualizados');
     await expect(friday).toBeVisible();
-    await expect(friday).toContainText('Viernes, 18 de diciembre');
-    expect(await friday.locator('.weekly-song-title').allTextContents()).toEqual(["Dios Es Más Grande","Santo Por Siempre","Yahweh Se Manifestará","Quiero Conocer a Jesús (Yeshua)"]);
-    expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos ft. Danny Gokey","ECCOS (Transportada)","Oasis Ministry","Llévame de Vuelta"]);
-    expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro y Verso · Do Mayor","Pre-Coro · Sol Mayor","Coro · Do Mayor","Puente · Fa Mayor","Intro · Do Mayor","Verso · Sol Mayor","Pre-Coro y Coro · Do Mayor","Intro · Do Mayor","Verso · Mi Menor","Coro y Puente · Do Mayor","Intro, Verso, Pre-Coro, Coro y Puente · Mi Mayor"]);
+    await expect(friday).toContainText('Viernes, 25 de diciembre');
+    expect(await friday.locator('.weekly-song-title').allTextContents()).toEqual(["Tu Nombre","Dios Está Aquí","Creo En Ti","Buscaré Señor Tu Voluntad"]);
+    expect(await friday.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos ft. Coalo Zamorano","Miel San Marcos","Julio Melgar (Transportada)","Elmer Moroy"]);
+    expect(await friday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso y Coro · Re Mayor","Interludio · Mi Menor","Intro, Versos y Coro 1 · Re Mayor","Coro 2 · Si Menor","Intro · Re Sostenido Mayor","Verso, Pre-Coro y Coro · Sol Menor","Intro, Verso y Coro · Sol Menor"]);
     await expect(friday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
     await expect(friday.locator('.weekly-song')).toHaveCount(4);
     await expect(friday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
     await expect(friday.locator('.weekly-resource-pending')).toHaveCount(0);
-    await expect(friday.locator('a.weekly-resource[href="https://u.pone.rs/niuwzpod.pdf"]')).toHaveCount(1);
-    await expect(friday.locator('a.weekly-resource')).toContainText('Abrir recurso del viernes 18 de diciembre');
-    await expect(friday.locator('a[href="https://youtube.com/playlist?list=PLXqqjNOyFIbg&si=vXgE2B4QmOqBbY1q"]')).toHaveCount(1);
+    await expect(friday.locator('a.weekly-resource[href="https://u.pone.rs/tlzfuujz.pdf"]')).toHaveCount(1);
+    await expect(friday.locator('a.weekly-resource')).toContainText('Abrir recurso del viernes 25 de diciembre');
+    await expect(friday.locator('a[href="https://youtube.com/playlist?list=PLXqqjNOyFIbg&si=Ui6AljMvdYIRJjBw"]')).toHaveCount(1);
     await expect(friday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLXqqjNOyFIbg"]')).toHaveCount(1);
     await weeklyPanel.locator('#weekly-tab-domingo').click();
     await expect(sunday).toBeVisible();
-    await expect(sunday).toContainText('Domingo, 20 de diciembre');
-    expect(await sunday.locator('.weekly-song-title').allTextContents()).toEqual(["Eres Todopoderoso","Digno de Adorar (+ Fluir)","No Falla","Dios de Milagros"]);
-    expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Danilo Montero","Grupo Conexión","Cita Con el Padre","Miel San Marcos ft. Kim Richards"]);
-    expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso y Coro · Si Menor","Intro y Verso · Sol Mayor","Coro y Puente · Re Mayor","Intro y Verso · La Sostenido Mayor","Pre-Coro · Fa Mayor","Coro y Puente · Sol Menor","Intro · Re Mayor","Verso · Si Menor","Coro · Re Mayor","Puente · Sol Mayor"]);
+    await expect(sunday).toContainText('Domingo, 27 de diciembre');
+    expect(await sunday.locator('.weekly-song-title').allTextContents()).toEqual(["Libre Soy","Creados Para Adorar","Sacrificio De Rendición","Si Tu Presencia Conmigo No Va"]);
+    expect(await sunday.locator('.weekly-song-artist').allTextContents()).toEqual(["Barak ft. Alex Campos","Elmer Moroy","Elmer Moroy","Oasis Ministry (Transportada)"]);
+    expect(await sunday.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso, Pre-Coro, Coro e Interludio · La Menor","Intro, Verso, Pre-Coro y Coro · La Mayor","Intro, Verso, Pre-Coro y Coro · Re Mayor","Intro, Verso, Pre-Coro, Coro, Transiciones y Puente · Re Menor"]);
     await expect(sunday.locator('.weekly-song-index')).toHaveText(['01','02','03','04']);
     await expect(sunday.locator('.weekly-song')).toHaveCount(4);
     await expect(sunday.locator('.weekly-coritos-card')).toContainText('A discreción de Elmer');
     await expect(sunday.locator('.weekly-resource-pending')).toHaveCount(0);
-    await expect(sunday.locator('a.weekly-resource[href="https://u.pone.rs/vjxnfmhx.pdf"]')).toHaveCount(1);
-    await expect(sunday.locator('a.weekly-resource')).toContainText('Abrir recurso del domingo 20 de diciembre');
-    await expect(sunday.locator('a[href="https://youtube.com/playlist?list=PLZPyN3qZEvrQ&si=uTTQiIIPLOr7Zwz8"]')).toHaveCount(1);
+    await expect(sunday.locator('a.weekly-resource[href="https://u.pone.rs/yzklsyru.pdf"]')).toHaveCount(1);
+    await expect(sunday.locator('a.weekly-resource')).toContainText('Abrir recurso del domingo 27 de diciembre');
+    await expect(sunday.locator('a[href="https://youtube.com/playlist?list=PLZPyN3qZEvrQ&si=VR1ZPKQ3-eCpk8eq"]')).toHaveCount(1);
     await expect(sunday.locator('iframe[src="https://www.youtube-nocookie.com/embed/videoseries?list=PLZPyN3qZEvrQ"]')).toHaveCount(1);
     await weeklyPanel.locator('#weekly-tab-viernes').click();
     const dec6=weeklyPanel.locator('.weekly-history[data-weekly-archive-cycle="2026-12-06"]');
@@ -680,12 +680,12 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
     await expect(nov1.locator('.weekly-song')).toHaveCount(9);
     await expect(weeklyPanel.locator('.weekly-history .weekly-youtube-card, .weekly-history iframe[src*="youtube-nocookie.com"], .weekly-history a[href*="youtube.com/playlist"]')).toHaveCount(0);
     const result=await page.evaluate(()=>{
-      const oldCutoff=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-13T15:00:00-05:00'));
-      const before=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-20T14:59:59-05:00'));
+      const oldCutoff=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-20T15:00:00-05:00'));
+      const before=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-27T14:59:59-05:00'));
       const pre=window.IPCDJ_WEEKLY_TEST.snapshot();
-      const at=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-20T15:00:00-05:00'));
+      const at=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-27T15:00:00-05:00'));
       const post=window.IPCDJ_WEEKLY_TEST.snapshot();
-      const again=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-20T15:00:01-05:00'));
+      const again=window.IPCDJ_WEEKLY_TEST.rollover(Date.parse('2026-12-27T15:00:01-05:00'));
       return {oldCutoff,before,pre,at,post,again,
         archivedYouTube:document.querySelectorAll('.weekly-history .weekly-youtube-card').length,
         preservedNov22:document.querySelectorAll('.weekly-history[data-weekly-archive-cycle="2026-11-22"]').length};
@@ -693,11 +693,11 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
     expect(result.oldCutoff).toBe(false);
     expect(result.before).toBe(false);
     expect(result.pre.state).toBe('active');
-    expect(result.pre.fridayCurrent).toEqual(["Dios Es Más Grande","Santo Por Siempre","Yahweh Se Manifestará","Quiero Conocer a Jesús (Yeshua)"]);
-    expect(result.pre.sundayCurrent).toEqual(["Eres Todopoderoso","Digno de Adorar (+ Fluir)","No Falla","Dios de Milagros"]);
+    expect(result.pre.fridayCurrent).toEqual(["Tu Nombre","Dios Está Aquí","Creo En Ti","Buscaré Señor Tu Voluntad"]);
+    expect(result.pre.sundayCurrent).toEqual(["Libre Soy","Creados Para Adorar","Sacrificio De Rendición","Si Tu Presencia Conmigo No Va"]);
     expect(result.at).toBe(true);
     expect(result.post.state).toBe('rolled');
-    expect(result.post.historyCycle).toBe('2026-12-20');
+    expect(result.post.historyCycle).toBe('2026-12-27');
     expect(result.again).toBe(false);
     expect(result.archivedYouTube).toBe(0);
     expect(result.preservedNov22).toBe(1);
@@ -709,24 +709,24 @@ test('primary tabs, weekly panel and special-event lifecycle remain healthy', as
     expect(weeklySource).toContain('data-weekly-special-archive-grid="campana-gu-2026"');
   }else{
     expect(persistedState).toBe('rolled');
-    await expect(dashboard).toHaveAttribute('data-weekly-cycle','2026-12-20');
+    await expect(dashboard).toHaveAttribute('data-weekly-cycle','2026-12-27');
     await expect(dashboard.locator('[data-weekly-status]')).toContainText('Nuevo set pendiente');
-    const archive=dashboard.locator('details.weekly-history[data-weekly-archive-cycle="2026-12-20"]');
+    const archive=dashboard.locator('details.weekly-history[data-weekly-archive-cycle="2026-12-27"]');
     await expect(archive).toHaveCount(1);
     {
       const service=archive.locator('[data-weekly-history-service="viernes"]');
-      expect(await service.locator('.weekly-song-title').allTextContents()).toEqual(["Dios Es Más Grande","Santo Por Siempre","Yahweh Se Manifestará","Quiero Conocer a Jesús (Yeshua)"]);
-      expect(await service.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos ft. Danny Gokey","ECCOS (Transportada)","Oasis Ministry","Llévame de Vuelta"]);
-      expect(await service.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro y Verso · Do Mayor","Pre-Coro · Sol Mayor","Coro · Do Mayor","Puente · Fa Mayor","Intro · Do Mayor","Verso · Sol Mayor","Pre-Coro y Coro · Do Mayor","Intro · Do Mayor","Verso · Mi Menor","Coro y Puente · Do Mayor","Intro, Verso, Pre-Coro, Coro y Puente · Mi Mayor"]);
-      await expect(service.locator('a.weekly-resource[href="https://u.pone.rs/niuwzpod.pdf"]')).toHaveCount(1);
+      expect(await service.locator('.weekly-song-title').allTextContents()).toEqual(["Tu Nombre","Dios Está Aquí","Creo En Ti","Buscaré Señor Tu Voluntad"]);
+      expect(await service.locator('.weekly-song-artist').allTextContents()).toEqual(["Miel San Marcos ft. Coalo Zamorano","Miel San Marcos","Julio Melgar (Transportada)","Elmer Moroy"]);
+      expect(await service.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso y Coro · Re Mayor","Interludio · Mi Menor","Intro, Versos y Coro 1 · Re Mayor","Coro 2 · Si Menor","Intro · Re Sostenido Mayor","Verso, Pre-Coro y Coro · Sol Menor","Intro, Verso y Coro · Sol Menor"]);
+      await expect(service.locator('a.weekly-resource[href="https://u.pone.rs/tlzfuujz.pdf"]')).toHaveCount(1);
       await expect(service.locator('.weekly-youtube-card')).toHaveCount(0);
     }
     {
       const service=archive.locator('[data-weekly-history-service="domingo"]');
-      expect(await service.locator('.weekly-song-title').allTextContents()).toEqual(["Eres Todopoderoso","Digno de Adorar (+ Fluir)","No Falla","Dios de Milagros"]);
-      expect(await service.locator('.weekly-song-artist').allTextContents()).toEqual(["Danilo Montero","Grupo Conexión","Cita Con el Padre","Miel San Marcos ft. Kim Richards"]);
-      expect(await service.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso y Coro · Si Menor","Intro y Verso · Sol Mayor","Coro y Puente · Re Mayor","Intro y Verso · La Sostenido Mayor","Pre-Coro · Fa Mayor","Coro y Puente · Sol Menor","Intro · Re Mayor","Verso · Si Menor","Coro · Re Mayor","Puente · Sol Mayor"]);
-      await expect(service.locator('a.weekly-resource[href="https://u.pone.rs/vjxnfmhx.pdf"]')).toHaveCount(1);
+      expect(await service.locator('.weekly-song-title').allTextContents()).toEqual(["Libre Soy","Creados Para Adorar","Sacrificio De Rendición","Si Tu Presencia Conmigo No Va"]);
+      expect(await service.locator('.weekly-song-artist').allTextContents()).toEqual(["Barak ft. Alex Campos","Elmer Moroy","Elmer Moroy","Oasis Ministry (Transportada)"]);
+      expect(await service.locator('.weekly-song-meta span').allTextContents()).toEqual(["Intro, Verso, Pre-Coro, Coro e Interludio · La Menor","Intro, Verso, Pre-Coro y Coro · La Mayor","Intro, Verso, Pre-Coro y Coro · Re Mayor","Intro, Verso, Pre-Coro, Coro, Transiciones y Puente · Re Menor"]);
+      await expect(service.locator('a.weekly-resource[href="https://u.pone.rs/yzklsyru.pdf"]')).toHaveCount(1);
       await expect(service.locator('.weekly-youtube-card')).toHaveCount(0);
     }
     await expect(friday.locator('.weekly-empty')).toHaveCount(1);
@@ -1216,7 +1216,7 @@ test('Así Será 2020 EP enters after Mi Gozo with full April 2027 preparation a
   await expect(row).toContainText('Elevation Worship & Elevation Español');
   await expect(row).toContainText('2 May');
   const build=await page.locator('meta[name="ipcdj-build"]').getAttribute('content');
-  expect(build).toBe('campana-weekend-v225');
+  expect(build).toBe('campana-weekend-v226');
   const response=await request.get('/?asi-sera-ep-schedule='+Date.now(),{headers:{'cache-control':'no-cache'}});
   expect(response.ok()).toBe(true);
   const html=await response.text();
