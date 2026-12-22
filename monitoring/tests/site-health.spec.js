@@ -1132,12 +1132,12 @@ test('Live preserves approved future releases, including the EP, without staging
   expect(audit.health.valid).toBe(true);
   expect(audit.health.fullVisualReady).toBe(true);
   const expected=[
-    {id:ids[0],title:'Ante Ti',artist:'JC Negron',releaseAt:'2027-03-28T11:00:00-04:00',
-      introducedAt:'2027-03-29T06:00:00-04:00'},
-    {id:ids[1],title:'Encontré',artist:'Generación 12',releaseAt:'2027-04-18T11:00:00-04:00',
-      introducedAt:'2027-04-19T06:00:00-04:00'},
-    {id:ids[2],title:'Mi Gozo (Live)',artist:'Barak',releaseAt:'2027-05-09T11:00:00-04:00',
-      introducedAt:'2027-05-10T06:00:00-04:00'}
+    {id:ids[0],title:'Ante Ti',artist:'JC Negron',releaseAt:'2027-04-11T11:00:00-04:00',
+      introducedAt:'2027-04-12T06:00:00-04:00'},
+    {id:ids[1],title:'Encontré',artist:'Generación 12',releaseAt:'2027-05-02T11:00:00-04:00',
+      introducedAt:'2027-05-03T06:00:00-04:00'},
+    {id:ids[2],title:'Mi Gozo (Live)',artist:'Barak',releaseAt:'2027-05-23T11:00:00-04:00',
+      introducedAt:'2027-05-24T06:00:00-04:00'}
   ];
   for(const entry of expected){
     const song=audit.songs.filter(x=>x.id===entry.id);
@@ -1167,34 +1167,34 @@ test('Live preserves approved future releases, including the EP, without staging
     'id="panel-solicitudes"','id="panel-vuelven-a-sonar"'])expect(html).not.toContain(prohibited);
 });
 
-test('Así Será 2020 EP enters after Mi Gozo with full April 2027 preparation and exact Apple track',async({page,request})=>{
+test('Así Será 2020 EP enters after Mi Gozo with full June 2027 preparation and exact Apple track',async({page,request})=>{
   await openHealthyPage(page);
   const audit=await page.evaluate(()=>{
     const api=window.IPCDJ_CATALOG,id='asi-sera-it-is-so-elevation-ep';
     return {song:api.songs.find(s=>s.id===id),health:api.health,
-      prior:api.snapshot(Date.parse('2027-05-10T05:59:59-04:00')),
-      active:api.snapshot(Date.parse('2027-05-10T06:00:00-04:00')),
-      learning:api.phase(id,Date.parse('2027-05-17T12:00:00-04:00')).key,
-      final:api.phase(id,Date.parse('2027-05-24T12:00:00-04:00')).key,
-      premiere:api.phase(id,Date.parse('2027-05-30T11:00:00-04:00')).key,
-      beforeRollover:api.snapshot(Date.parse('2027-05-31T05:59:59-04:00')),
-      afterRollover:api.snapshot(Date.parse('2027-05-31T06:00:00-04:00'))};
+      prior:api.snapshot(Date.parse('2027-05-24T05:59:59-04:00')),
+      active:api.snapshot(Date.parse('2027-05-24T06:00:00-04:00')),
+      learning:api.phase(id,Date.parse('2027-05-31T12:00:00-04:00')).key,
+      final:api.phase(id,Date.parse('2027-06-07T12:00:00-04:00')).key,
+      premiere:api.phase(id,Date.parse('2027-06-13T11:00:00-04:00')).key,
+      beforeRollover:api.snapshot(Date.parse('2027-06-14T05:59:59-04:00')),
+      afterRollover:api.snapshot(Date.parse('2027-06-14T06:00:00-04:00'))};
   });
   expect(audit.health.valid).toBe(true);
   expect(audit.health.fullVisualReady).toBe(true);
   expect(audit.song).toMatchObject({
     title:'Así Será (It Is So)',artist:'Elevation Worship & Elevation Español',
     // The public read-only catalog projection omits album; source metadata is tested below.
-    activeFrom:'2027-05-10T06:00:00-04:00',
-    learningStart:'2027-05-17T00:00:00-04:00',
-    learningEnd:'2027-05-23T23:59:59-04:00',
-    finalStart:'2027-05-24T00:00:00-04:00',
-    finalEnd:'2027-05-29T23:59:59-04:00',
-    releaseDayStartAt:'2027-05-30T00:00:00-04:00',
-    releaseAt:'2027-05-30T11:00:00-04:00',
-    releaseDayEndAt:'2027-05-31T00:00:00-04:00',
-    introducedAt:'2027-05-31T06:00:00-04:00',
-    rolloverAt:'2027-05-31T06:00:00-04:00',
+    activeFrom:'2027-05-24T06:00:00-04:00',
+    learningStart:'2027-05-31T00:00:00-04:00',
+    learningEnd:'2027-06-06T23:59:59-04:00',
+    finalStart:'2027-06-07T00:00:00-04:00',
+    finalEnd:'2027-06-12T23:59:59-04:00',
+    releaseDayStartAt:'2027-06-13T00:00:00-04:00',
+    releaseAt:'2027-06-13T11:00:00-04:00',
+    releaseDayEndAt:'2027-06-14T00:00:00-04:00',
+    introducedAt:'2027-06-14T06:00:00-04:00',
+    rolloverAt:'2027-06-14T06:00:00-04:00',
     // Apple track and collection IDs are guarded against the authored HTML source below.
     artworkUrl:'https://i.scdn.co/image/ab67616d0000b273eb0c5a6a1f6931c64055a63e',
     artworkSource:'spotify-elevation-worship-a-la-medianoche-ep-2020',
@@ -1214,20 +1214,20 @@ test('Así Será 2020 EP enters after Mi Gozo with full April 2027 preparation a
   await expect(row.locator('.preview-button')).toBeVisible();
   await expect(row).toContainText('Así Será (It Is So)');
   await expect(row).toContainText('Elevation Worship & Elevation Español');
-  await expect(row).toContainText('2 May');
+  await expect(row).toContainText('13 Jun');
   const build=await page.locator('meta[name="ipcdj-build"]').getAttribute('content');
-  expect(build).toBe('campana-weekend-v226');
+  expect(build).toBe('campana-weekend-v227');
   const response=await request.get('/?asi-sera-ep-schedule='+Date.now(),{headers:{'cache-control':'no-cache'}});
   expect(response.ok()).toBe(true);
   const html=await response.text();
   expect(html).toContain('album:"A La Medianoche - EP"');
   expect(html).toContain('itunesTrackId:"1494360203"');
   expect(html).toContain('itunesCollectionId:"1494360193"');
-  expect(html).toContain('releaseAt:"2027-05-30T11:00:00-04:00"');
+  expect(html).toContain('releaseAt:"2027-06-13T11:00:00-04:00"');
   expect(html).not.toContain('itunesTrackId:"1876354021"');
 });
 
-test('Reinas is scheduled on Feb 7 with official art, preview and automatic lifecycle',async({page})=>{
+test('Reinas is scheduled on Mar 21 with official art, preview and automatic lifecycle',async({page})=>{
   await openHealthyPage(page);
   const audit=await page.evaluate(()=>({
     tbd:window.IPCDJ_CATALOG.tbd,songs:window.IPCDJ_CATALOG.songs,health:window.IPCDJ_CATALOG.health,
@@ -1238,28 +1238,28 @@ test('Reinas is scheduled on Feb 7 with official art, preview and automatic life
   expect(audit.songs.filter(song=>song.id==='reinas-por-la-eternidad')).toHaveLength(1);
   expect(audit.songs.find(song=>song.id==='reinas-por-la-eternidad')).toMatchObject({
     title:'Reinas Por La Eternidad',artist:'Hillsong en Español',
-    learningStart:'2027-02-22T00:00:00-05:00',
-    finalStart:'2027-03-01T00:00:00-05:00',
-    releaseAt:'2027-03-07T11:00:00-05:00',rolloverAt:'2027-03-08T06:00:00-05:00'
+    learningStart:'2027-03-08T00:00:00-05:00',
+    finalStart:'2027-03-15T00:00:00-04:00',
+    releaseAt:'2027-03-21T11:00:00-04:00',rolloverAt:'2027-03-22T06:00:00-04:00'
   });
   expect(audit.upcoming).toContain('reinas-por-la-eternidad');
   const row=page.locator('#upcoming-songs [data-song-id="reinas-por-la-eternidad"]');
   await expect(row).toHaveCount(1);
   await expect(row).toHaveAttribute('data-schedule-status','scheduled');
   await expect(row.locator('h3')).toHaveText('Reinas Por La Eternidad');
-  await expect(row.locator('.song-date')).toHaveText('Estreno: 7 Feb');
+  await expect(row.locator('.song-date')).toHaveText('Estreno: 21 Mar');
   await expect(row.locator('.song-meta')).not.toContainText('Por definir');
   await expect(row.locator('.preview-button')).toBeEnabled();
   try{
     for(const [date,phase] of [
-      ['2027-02-22T12:00:00-05:00','learning'],
-      ['2027-03-01T12:00:00-05:00','final'],
-      ['2027-03-07T11:00:00-05:00','release']
+      ['2027-03-08T12:00:00-05:00','learning'],
+      ['2027-03-15T12:00:00-04:00','final'],
+      ['2027-03-21T11:00:00-04:00','release']
     ]){
       const snap=await page.evaluate(date=>window.IPCDJ_CATALOG_TEST.renderAt(Date.parse(date)),date);
       expect(snap.phases['reinas-por-la-eternidad']).toBe(phase);
     }
-    const snap=await page.evaluate(()=>window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-03-08T06:00:00-05:00')));
+    const snap=await page.evaluate(()=>window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-03-22T06:00:00-04:00')));
     expect(snap.introduced).toContain('reinas-por-la-eternidad');
     expect(snap.current).not.toContain('reinas-por-la-eternidad');
   }finally{await page.evaluate(()=>window.IPCDJ_CATALOG_TEST.resume())}
@@ -1415,8 +1415,8 @@ test('managed song catalog is single-source and lifecycle-safe', async ({ page, 
     sep21: window.IPCDJ_CATALOG.snapshot(Date.parse('2026-09-21T12:00:00-04:00')),
     oct5: window.IPCDJ_CATALOG.snapshot(Date.parse('2026-10-05T12:00:00-04:00')),
     oct6: window.IPCDJ_CATALOG.snapshot(Date.parse('2026-10-06T12:00:00-04:00')),
-    dec28Early: window.IPCDJ_CATALOG.snapshot(Date.parse('2026-12-28T01:00:00-05:00')),
-    dec28Active: window.IPCDJ_CATALOG.snapshot(Date.parse('2026-12-28T06:01:00-05:00'))
+    dec28Early: window.IPCDJ_CATALOG.snapshot(Date.parse('2027-01-11T01:00:00-05:00')),
+    dec28Active: window.IPCDJ_CATALOG.snapshot(Date.parse('2027-01-11T06:01:00-05:00'))
   }));
   expect(orderSnapshots.sep21.upcoming).toEqual(['con-manos-vacias','glorioso-dia','no-fallaras','reinas-por-la-eternidad','ante-ti-jc-negron','encontre-generacion-12','mi-gozo-live-barak','asi-sera-it-is-so-elevation-ep']);
   expect(orderSnapshots.oct5.upcoming).not.toContain('dios-no-esta-muerto');
@@ -1730,7 +1730,7 @@ test('rotation preserves the verified Glorioso Día cover from Después into Cur
   const expected='https://i.scdn.co/image/ab67616d0000b27372bba4048e09a242595e4a2c';
 
   try{
-    await page.evaluate(() => window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2026-12-28T05:59:59-05:00')));
+    await page.evaluate(() => window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-01-11T05:59:59-05:00')));
 
     const future=page.locator('#upcoming-songs [data-song-id="glorioso-dia"]');
     await expect(future).toHaveCount(1);
@@ -1745,7 +1745,7 @@ test('rotation preserves the verified Glorioso Día cover from Después into Cur
       source:node.dataset.futureArtworkSource||''
     }));
 
-    await page.evaluate(() => window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2026-12-28T06:00:00-05:00')));
+    await page.evaluate(() => window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-01-11T06:00:00-05:00')));
 
     const current=page.locator('[data-current-song-card][data-song-id="glorioso-dia"]');
     await expect(current).toHaveCount(1);
@@ -2190,7 +2190,7 @@ test('release day amplifies the page ambient field from the song palette', async
     try{
       // Lock the real runtime into an actual release-day phase so the one-second
       // live clock cannot race this visual assertion back to today's released state.
-      window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2026-12-27T00:00:01-05:00'));
+      window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-01-10T00:00:01-05:00'));
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 
       const field=document.querySelector('.ambient-field-active')||document.querySelector('.ambient-field');
@@ -2277,7 +2277,7 @@ test('v174 dominant artwork color drives release ambience', async ({ page, reque
     settle.textContent='.ambient-field,.ambient-field::before,.ambient-blob{transition:none!important;animation:none!important}';
     document.head.appendChild(settle);
     try{
-      window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2026-12-27T00:00:01-05:00'));
+      window.IPCDJ_CATALOG_TEST.renderAt(Date.parse('2027-01-10T00:00:01-05:00'));
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 
       const field=document.querySelector('.ambient-field-active')||document.querySelector('.ambient-field');
@@ -2469,24 +2469,24 @@ test('v176 lifecycle UI transitions cleanly through Después, prep, release, Est
         diosIntroduced:await renderAt('2026-09-29T00:00:01-04:00'),
         learning:await renderAt('2026-11-02T12:00:00-05:00'),
         finalPrep:await renderAt('2026-11-10T12:00:00-05:00'),
-        releaseStart:await renderAt('2026-12-27T00:00:01-05:00'),
-        justBeforeSettled:await renderAt('2026-12-27T11:29:59-05:00'),
-        settled:await renderAt('2026-12-27T11:30:00-05:00'),
-        conManosBeforeRollover:await renderAt('2026-12-28T05:59:59-05:00'),
-        conManosRollover:await renderAt('2026-12-28T06:00:00-05:00'),
-        introduced:await renderAt('2026-12-29T00:00:01-05:00'),
-        gloriosoReleased:await renderAt('2027-01-17T11:30:00-05:00'),
-        noFallarasReleased:await renderAt('2027-02-14T11:30:00-05:00'),
-        reinasReleased:await renderAt('2027-03-07T11:30:00-05:00'),
-        reinasRollover:await renderAt('2027-03-08T06:00:00-05:00')
+        releaseStart:await renderAt('2027-01-10T00:00:01-05:00'),
+        justBeforeSettled:await renderAt('2027-01-10T11:29:59-05:00'),
+        settled:await renderAt('2027-01-10T11:30:00-05:00'),
+        conManosBeforeRollover:await renderAt('2027-01-11T05:59:59-05:00'),
+        conManosRollover:await renderAt('2027-01-11T06:00:00-05:00'),
+        introduced:await renderAt('2027-01-12T00:00:01-05:00'),
+        gloriosoReleased:await renderAt('2027-01-31T11:30:00-05:00'),
+        noFallarasReleased:await renderAt('2027-02-28T11:30:00-05:00'),
+        reinasReleased:await renderAt('2027-03-21T11:30:00-04:00'),
+        reinasRollover:await renderAt('2027-03-22T06:00:00-04:00')
       };
 
       const stressTimes=[
         '2026-09-28T05:59:59-04:00','2026-09-28T06:00:01-04:00',
         '2026-11-02T12:00:00-05:00','2026-11-10T12:00:00-05:00',
-        '2026-12-27T00:00:01-05:00','2026-12-27T11:29:59-05:00',
-        '2026-12-27T11:30:00-05:00','2026-12-28T05:59:59-05:00',
-        '2026-12-28T06:00:00-05:00','2026-12-29T00:00:01-05:00'
+        '2027-01-10T00:00:01-05:00','2027-01-10T11:29:59-05:00',
+        '2027-01-10T11:30:00-05:00','2027-01-11T05:59:59-05:00',
+        '2027-01-11T06:00:00-05:00','2027-01-12T00:00:01-05:00'
       ];
 
       const transitionStart=performance.now();
@@ -2549,7 +2549,7 @@ test('v176 lifecycle UI transitions cleanly through Después, prep, release, Est
   expect(result.checkpoints.conManosRollover.introduced).toContain('Con Manos Vacías');
   expect(result.checkpoints.conManosRollover.snapshot.introduced).toContain('con-manos-vacias');
   const firstHistoryRow=result.checkpoints.conManosRollover.introducedRows.find(x=>x.title==='Con Manos Vacías');
-  expect(firstHistoryRow?.date).toBe('Estrenada · 27 de diciembre');
+  expect(firstHistoryRow?.date).toBe('Estrenada · 10 de enero');
   expect(result.checkpoints.introduced.snapshot.current).toContain('glorioso-dia');
   for(const [checkpoint,id] of [
     ['gloriosoReleased','glorioso-dia'],
@@ -2649,7 +2649,7 @@ test('v176 rendering stays sRGB-authored and resilient across browser/device pro
   expect(['chromium-desktop','firefox-desktop','webkit-desktop','chromium-mobile','webkit-mobile','webkit-compact-mobile','webkit-tablet']).toContain(testInfo.project.name);
 });
 
-test('Con Manos Vacías Dec 27 progress and Glorioso Día Jan 17 preparation',async({page})=>{
+test('Con Manos Vacías Jan 10 progress and Glorioso Día Jan 31 preparation',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-22T22:29:00-04:00'));
   await page.goto('/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!window.IPCDJ_CATALOG_TEST);
@@ -2665,7 +2665,7 @@ test('Con Manos Vacías Dec 27 progress and Glorioso Día Jan 17 preparation',as
     };
   },{id,time});
   const early=await inspect('con-manos-vacias','2026-10-22T22:29:00-04:00');
-  expect(early).toMatchObject({percentage:0,aria:0,days:'65',phase:'upcoming'});
+  expect(early).toMatchObject({percentage:0,aria:0,days:'79',phase:'upcoming'});
   const learning=await inspect('con-manos-vacias','2026-11-02T00:00:00-05:00');
   expect(learning.percentage).toBe(0);
   expect(learning.phase).toBe('learning');
@@ -2676,23 +2676,29 @@ test('Con Manos Vacías Dec 27 progress and Glorioso Día Jan 17 preparation',as
   expect(final.phase).toBe('final');
   expect(final.percentage).toBeGreaterThan(mid.percentage);
   expect(final.percentage).toBeLessThan(60);
-  const near=await inspect('con-manos-vacias','2026-12-27T10:59:59-05:00');
+  const postponed=await inspect('con-manos-vacias','2026-12-27T11:00:00-05:00');
+  const expectedPostponed=100*(Date.parse('2026-12-27T11:00:00-05:00')-Date.parse('2026-11-02T00:00:00-05:00'))/(Date.parse('2027-01-10T11:00:00-05:00')-Date.parse('2026-11-02T00:00:00-05:00'));
+  expect(postponed.phase).toBe('final');
+  expect(postponed.days).toBe('14');
+  expect(postponed.percentage).toBe(Number(expectedPostponed.toFixed(3)));
+  expect(postponed.aria).toBe(Math.round(expectedPostponed));
+  const near=await inspect('con-manos-vacias','2027-01-10T10:59:59-05:00');
   expect(near.percentage).toBeGreaterThan(99);
   // CSS rounds to three decimals; ARIA rounds to an integer. Both can
   // DISPLAY 100 when the exact preparation percentage is still below 100.
   const formalStart=Date.parse('2026-11-02T00:00:00-05:00');
-  const estrenoAt=Date.parse('2026-12-27T11:00:00-05:00');
+  const estrenoAt=Date.parse('2027-01-10T11:00:00-05:00');
   const unroundedNear=((estrenoAt-1000-formalStart)/(estrenoAt-formalStart))*100;
   expect(unroundedNear).toBeLessThan(100);
   expect(near.percentage).toBe(Number(unroundedNear.toFixed(3)));
   expect(near.aria).toBe(Math.round(unroundedNear));
-  const release=await inspect('con-manos-vacias','2026-12-27T11:00:00-05:00');
+  const release=await inspect('con-manos-vacias','2027-01-10T11:00:00-05:00');
   expect(release.percentage).toBe(100);
   expect(release.aria).toBe(100);
-  const future=await inspect('glorioso-dia','2026-12-29T12:00:00-05:00');
+  const future=await inspect('glorioso-dia','2027-01-12T12:00:00-05:00');
   expect(future.phase).toBe('upcoming');
   expect(future.percentage).toBe(0);
-  const futureLearning=await inspect('glorioso-dia','2027-01-07T12:00:00-05:00');
+  const futureLearning=await inspect('glorioso-dia','2027-01-21T12:00:00-05:00');
   expect(futureLearning.percentage).toBeGreaterThan(20);
   expect(futureLearning.percentage).toBeLessThan(35);
 });
