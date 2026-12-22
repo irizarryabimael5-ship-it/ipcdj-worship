@@ -1,48 +1,48 @@
 import {test,expect} from '@playwright/test';
 
-// Owner-directed, STAGING-ONLY December 2026 – May 2027 release calendar, including EDT handoff.
+// Owner-directed, STAGING-ONLY January – June 2027 release calendar, including EDT handoff.
 // These assertions intentionally fail if any former estreno date leaks back.
 const schedule=[
   {id:'con-manos-vacias',title:'Con Manos Vacías',artist:'Jesús Adrián Romero',
     active:'2026-09-28T06:00:00-04:00',learning:'2026-11-02T00:00:00-05:00',
     lastLearning:'2026-11-08T23:59:59-05:00',final:'2026-11-09T00:00:00-05:00',
-    lastFinal:'2026-12-26T23:59:59-05:00',release:'2026-12-27T11:00:00-05:00',
-    rollover:'2026-12-28T06:00:00-05:00',provider:'itunes'},
+    lastFinal:'2027-01-09T23:59:59-05:00',release:'2027-01-10T11:00:00-05:00',
+    rollover:'2027-01-11T06:00:00-05:00',provider:'itunes'},
   {id:'glorioso-dia',title:'Glorioso Día',artist:'Passion Music',
-    active:'2026-12-28T06:00:00-05:00',learning:'2027-01-04T00:00:00-05:00',
-    lastLearning:'2027-01-10T23:59:59-05:00',final:'2027-01-11T00:00:00-05:00',
-    lastFinal:'2027-01-16T23:59:59-05:00',release:'2027-01-17T11:00:00-05:00',
-    rollover:'2027-01-18T06:00:00-05:00',provider:'spotify'},
+    active:'2027-01-11T06:00:00-05:00',learning:'2027-01-18T00:00:00-05:00',
+    lastLearning:'2027-01-24T23:59:59-05:00',final:'2027-01-25T00:00:00-05:00',
+    lastFinal:'2027-01-30T23:59:59-05:00',release:'2027-01-31T11:00:00-05:00',
+    rollover:'2027-02-01T06:00:00-05:00',provider:'spotify'},
   {id:'no-fallaras',title:'No Fallarás',artist:'Saddleback Worship',
-    active:'2027-01-18T06:00:00-05:00',learning:'2027-02-01T00:00:00-05:00',
-    lastLearning:'2027-02-07T23:59:59-05:00',final:'2027-02-08T00:00:00-05:00',
-    lastFinal:'2027-02-13T23:59:59-05:00',release:'2027-02-14T11:00:00-05:00',
-    rollover:'2027-02-15T06:00:00-05:00',provider:'spotify'},
+    active:'2027-02-01T06:00:00-05:00',learning:'2027-02-15T00:00:00-05:00',
+    lastLearning:'2027-02-21T23:59:59-05:00',final:'2027-02-22T00:00:00-05:00',
+    lastFinal:'2027-02-27T23:59:59-05:00',release:'2027-02-28T11:00:00-05:00',
+    rollover:'2027-03-01T06:00:00-05:00',provider:'spotify'},
   {id:'reinas-por-la-eternidad',title:'Reinas Por La Eternidad',artist:'Hillsong en Español',
-    active:'2027-02-15T06:00:00-05:00',learning:'2027-02-22T00:00:00-05:00',
-    lastLearning:'2027-02-28T23:59:59-05:00',final:'2027-03-01T00:00:00-05:00',
-    lastFinal:'2027-03-06T23:59:59-05:00',release:'2027-03-07T11:00:00-05:00',
-    rollover:'2027-03-08T06:00:00-05:00',provider:'itunes'},
+    active:'2027-03-01T06:00:00-05:00',learning:'2027-03-08T00:00:00-05:00',
+    lastLearning:'2027-03-14T23:59:59-04:00',final:'2027-03-15T00:00:00-04:00',
+    lastFinal:'2027-03-20T23:59:59-04:00',release:'2027-03-21T11:00:00-04:00',
+    rollover:'2027-03-22T06:00:00-04:00',provider:'itunes'},
   {id:'ante-ti-jc-negron',title:'Ante Ti',artist:'JC Negron',
-    active:'2027-03-08T06:00:00-05:00',learning:'2027-03-15T00:00:00-04:00',
-    lastLearning:'2027-03-21T23:59:59-04:00',final:'2027-03-22T00:00:00-04:00',
-    lastFinal:'2027-03-27T23:59:59-04:00',release:'2027-03-28T11:00:00-04:00',
-    rollover:'2027-03-29T06:00:00-04:00',provider:'itunes'},
+    active:'2027-03-22T06:00:00-04:00',learning:'2027-03-29T00:00:00-04:00',
+    lastLearning:'2027-04-04T23:59:59-04:00',final:'2027-04-05T00:00:00-04:00',
+    lastFinal:'2027-04-10T23:59:59-04:00',release:'2027-04-11T11:00:00-04:00',
+    rollover:'2027-04-12T06:00:00-04:00',provider:'itunes'},
   {id:'encontre-generacion-12',title:'Encontré',artist:'Generación 12',
-    active:'2027-03-29T06:00:00-04:00',learning:'2027-04-05T00:00:00-04:00',
-    lastLearning:'2027-04-11T23:59:59-04:00',final:'2027-04-12T00:00:00-04:00',
-    lastFinal:'2027-04-17T23:59:59-04:00',release:'2027-04-18T11:00:00-04:00',
-    rollover:'2027-04-19T06:00:00-04:00',provider:'itunes'},
+    active:'2027-04-12T06:00:00-04:00',learning:'2027-04-19T00:00:00-04:00',
+    lastLearning:'2027-04-25T23:59:59-04:00',final:'2027-04-26T00:00:00-04:00',
+    lastFinal:'2027-05-01T23:59:59-04:00',release:'2027-05-02T11:00:00-04:00',
+    rollover:'2027-05-03T06:00:00-04:00',provider:'itunes'},
   {id:'mi-gozo-live-barak',title:'Mi Gozo (Live)',artist:'Barak',
-    active:'2027-04-19T06:00:00-04:00',learning:'2027-04-26T00:00:00-04:00',
-    lastLearning:'2027-05-02T23:59:59-04:00',final:'2027-05-03T00:00:00-04:00',
-    lastFinal:'2027-05-08T23:59:59-04:00',release:'2027-05-09T11:00:00-04:00',
-    rollover:'2027-05-10T06:00:00-04:00',provider:'itunes'},
+    active:'2027-05-03T06:00:00-04:00',learning:'2027-05-10T00:00:00-04:00',
+    lastLearning:'2027-05-16T23:59:59-04:00',final:'2027-05-17T00:00:00-04:00',
+    lastFinal:'2027-05-22T23:59:59-04:00',release:'2027-05-23T11:00:00-04:00',
+    rollover:'2027-05-24T06:00:00-04:00',provider:'itunes'},
   {id:'asi-sera-it-is-so-elevation-ep',title:'Así Será (It Is So)',artist:'Elevation Worship & Elevation Español',
-    active:'2027-05-10T06:00:00-04:00',learning:'2027-05-17T00:00:00-04:00',
-    lastLearning:'2027-05-23T23:59:59-04:00',final:'2027-05-24T00:00:00-04:00',
-    lastFinal:'2027-05-29T23:59:59-04:00',release:'2027-05-30T11:00:00-04:00',
-    rollover:'2027-05-31T06:00:00-04:00',provider:'itunes'}
+    active:'2027-05-24T06:00:00-04:00',learning:'2027-05-31T00:00:00-04:00',
+    lastLearning:'2027-06-06T23:59:59-04:00',final:'2027-06-07T00:00:00-04:00',
+    lastFinal:'2027-06-12T23:59:59-04:00',release:'2027-06-13T11:00:00-04:00',
+    rollover:'2027-06-14T06:00:00-04:00',provider:'itunes'}
 ];
 test.beforeEach(async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-24T19:00:00-04:00'));
@@ -67,7 +67,7 @@ test('full eight-song date, media and branch-isolation contract',async({page,req
   expect(schedule[0].learning).toBe('2026-11-02T00:00:00-05:00');
   expect(schedule[0].lastLearning).toBe('2026-11-08T23:59:59-05:00');
   expect(schedule[0].final).toBe('2026-11-09T00:00:00-05:00');
-  expect(schedule[0].lastFinal).toBe('2026-12-26T23:59:59-05:00');
+  expect(schedule[0].lastFinal).toBe('2027-01-09T23:59:59-05:00');
   // The first release moved one more day to Sunday; verify all seven intervals.
   const days=schedule.map(s=>Date.parse(s.release.slice(0,10)+'T00:00:00Z'));
   expect(days.slice(1).map((d,i)=>(d-days[i])/86400000)).toEqual([21,28,21,21,21,21,21]);
@@ -149,11 +149,11 @@ test('full eight-song date, media and branch-isolation contract',async({page,req
   expect(html).toContain('itunesTrackId:"1785402419"');
   expect(html).toContain('itunesTrackId:"1150302554"');
   expect(html).toContain('itunesTrackId:"1838982752"');
-  expect(html).toContain('releaseAt:"2027-04-18T11:00:00-04:00"');
+  expect(html).toContain('releaseAt:"2027-05-02T11:00:00-04:00"');
   expect(html).toContain('itunesTrackId:"1783806482"');
-  expect(html).toContain('releaseAt:"2027-05-09T11:00:00-04:00"');
+  expect(html).toContain('releaseAt:"2027-05-23T11:00:00-04:00"');
   expect(html).toContain('itunesTrackId:"1494360203"');
-  expect(html).toContain('releaseAt:"2027-05-30T11:00:00-04:00"');
+  expect(html).toContain('releaseAt:"2027-06-13T11:00:00-04:00"');
 });
 test('each premiere transitions into next current song and finally into history',async({page})=>{
   const state=await page.evaluate(schedule=>{
@@ -228,13 +228,13 @@ test('Colección Adoración artwork wins over a stale saved cover and theme',asy
   const theme=await card.evaluate(node=>getComputedStyle(node).getPropertyValue('--cover-c1').trim());
   expect(theme).not.toBe('250,4,4');
   const song=await page.evaluate(()=>window.IPCDJ_CATALOG.songs.find(x=>x.id==='con-manos-vacias'));
-  expect(song.releaseAt).toBe('2026-12-27T11:00:00-05:00');
+  expect(song.releaseAt).toBe('2027-01-10T11:00:00-05:00');
   expect(song.hasPreview).toBe(true);
 });
 
-test('Dec 27 final preparation and live countdown/progress stay synchronized',async({page})=>{
+test('Jan 10 final preparation and live countdown/progress stay synchronized',async({page})=>{
  const check=await page.evaluate(()=>{
-  try{return ['2026-11-14T12:00:00-05:00','2026-12-26T23:59:59-05:00','2026-12-27T00:00:00-05:00','2026-12-27T11:00:00-05:00','2026-12-27T11:30:00-05:00','2026-12-28T06:00:00-05:00'].map(at=>{
+  try{return ['2026-11-14T12:00:00-05:00','2027-01-09T23:59:59-05:00','2027-01-10T00:00:00-05:00','2027-01-10T11:00:00-05:00','2027-01-10T11:30:00-05:00','2027-01-11T06:00:00-05:00'].map(at=>{
    const now=Date.parse(at);window.IPCDJ_CATALOG_TEST.renderAt(now);
    const el=document.querySelector('[data-current-song-card][data-song-id="con-manos-vacias"]');
    return {phase:window.IPCDJ_CATALOG.phase('con-manos-vacias',now).key,
@@ -248,7 +248,7 @@ test('Dec 27 final preparation and live countdown/progress stay synchronized',as
  expect(check[0].pct).toBeGreaterThan(0);
  expect(check[0].pct).toBeLessThan(check[1].pct);
  expect(check[1].pct).toBeLessThan(100);
- expect(check[0].target).toContain('27 Dic');
+ expect(check[0].target).toContain('10 Ene');
  expect(check[3].pct).toBe(100);
  expect(check[3].aria).toBe(100);
  expect(check[5].next).toBe(true);
@@ -275,9 +275,9 @@ test('Nov 21 current preparation survives postponement with synced countdown and
   });
   expect(state.phase).toBe('final');
   expect(state.title).toBe('AHORA EN PREPARACIÓN');
-  expect(state.target).toContain('27 Dic');
-  expect(state.percentage).toBeGreaterThan(30);
-  expect(state.percentage).toBeLessThan(40);
+  expect(state.target).toContain('10 Ene');
+  expect(state.percentage).toBeGreaterThan(25);
+  expect(state.percentage).toBeLessThan(30);
   expect(Math.abs(state.percentage-state.expected)).toBeLessThan(.001);
   expect(state.aria).toBe(Math.round(state.expected));
   expect(state.days).toBeGreaterThan(30);
